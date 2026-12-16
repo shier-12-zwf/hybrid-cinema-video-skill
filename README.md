@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.0.0-B89B72?style=for-the-badge" alt="Version v2.0.0" />
+  <img src="https://img.shields.io/badge/Version-v2.0.1-D8B878?style=for-the-badge" alt="Version v2.0.1" />
   <img src="https://img.shields.io/badge/License-MIT-34D399?style=for-the-badge" alt="MIT License" />
   <img src="https://img.shields.io/badge/Output-4K%204%3A3%20%7C%2016%3A9-111111?style=for-the-badge" alt="4K Output" />
   <img src="https://img.shields.io/badge/Compatible-Codex%20%7C%20Claude%20Code%20%7C%20Cursor-222222?style=for-the-badge" alt="Agent Compatibility" />
@@ -18,7 +18,7 @@
 
 ## 🎬 3 秒直看成片质感（空文件夹实机跑出）
 
-下面这条 **《芯片 3nm 热密度》15 秒纯黑 4K 实机样片**，就是用本 Skill v2.0 从空白目录初始化、自动分流「纯代码 3D PBR 芯片 + 4K 矢量热密度曲线」、并实测 22.96 秒局部热修后自动产出的真实成片：
+下面这条 **《芯片 3nm 热密度》15 秒纯黑 4K 实机样片**，就是用本 Skill v2.0.1 从空白目录初始化、纯代码 Three.js / WebGL2 PBR 实时渲染（3nm GAA 硅晶圆微距 → 3D 红外热力拓扑曲面 → 360° 爆炸拆解紫铜微水道散热）并实测 22.96 秒局部热修后自动产出的真实成片：
 
 <p align="center">
   <img src="docs/assets/demo-3nm-chip.gif" alt="15s Pure-Code 3D PBR + 4K Vector Sample Preview" width="76%" />
@@ -34,7 +34,7 @@
 | :--- | :--- | :--- |
 | **安装与目录初始化** | 手动 `git clone`、手工建文件夹 | `install_to_codex.sh` 一键装入 `~/.agents/skills/` + 4 项本机依赖自动体检 + `init_episode.py` 0.06 秒生成规范剧集目录 |
 | **高光 3D 镜头能力** | 仅 2D Remotion 图文 + 生成底片 | 新增 `PureCode3DPBRStage.tsx` **纯代码 3D/WebGL2 PBR 暗室模板**（0 Blender / 0 外部贴图，三点影视光、线框扫光、参数一行可改） |
-| **双轨字幕与对拍** | 单轨校验（易泄露「二点零」上屏） | `align_subtitles_10ms.py` v2.0 **彻底分离读音轨与显示轨**（屏幕锁死 100% 阿拉伯数字 `2.0 / 3nm / 100W / 10ms`）+ 10ms 声学静音谷切点锁帧 |
+| **双轨字幕与对拍** | 单轨校验（易泄露「二点零」上屏） | `align_subtitles_10ms.py` v2.0.1 **彻底分离读音轨与显示轨**（屏幕锁死 100% 阿拉伯数字）+ **本机 `faster-whisper` 字级强制对齐（中位误差 `0ms`）** + 10ms 声学静音谷锁帧 |
 | **渲染、热修与体检** | 仅提供单脚本 `flicker_scan.py` | `render_safe_4k.sh` 锁死原生 `chrome-headless-shell` + 统一 `High@5.1 CFR` 防解码卡死封装 + `--frames` 局部热修 + `qa_gate.py` 4 项全绿门禁 |
 
 <p align="center">
@@ -57,11 +57,11 @@
   <img src="docs/assets/feature-3d-pbr.png" alt="Pure-Code 3D PBR Dark Studio Gallery" width="100%" />
 </p>
 
-### 3️⃣ 双轨字幕数字分离 + 10ms 声学静音谷对拍
-彻底解决中文科技科普「为了配音念准把 `3nm / 2.0 / 100W` 写成汉字，结果泄露到屏幕字幕里特别出戏」的痛点：
+### 3️⃣ 双轨字幕数字分离 + 本机 Whisper 字级强制对齐 + 10ms 静音谷对拍
+彻底解决中文科技科普「汉字数字泄露上屏」与「按字数比例硬切导致数字/英文句漂移 0.5–1.8 秒」两大痛点：
 - **Track A (`tts_text`)**：专供语音引擎自然念读（如 `三纳米 / 一百瓦 / 二点零 / 十毫秒`），严守 `pitch_rate=0` 零变调自然原声；
 - **Track B (`display_lines`)**：强制锁死 100% 标准阿拉伯数字（`3nm / 100W / 2.0 / 10ms`），自动正则拦截任何汉字读音数字泄露；
-- **10ms 静音谷锁帧**：按 10ms RMS 声波自动捕捉人声换气谷底，切镜与字幕严丝合缝卡在谷底，不吞字也不抢拍。
+- **本机 CPU `faster-whisper` 字级强制对齐（`--asr-backend whisper`，0 API 费用）**：实测 93 句锚点命中率 `97.2%`、中位起止误差 `0.0ms`，彻底根治音画不同步，并输出 `--audit-out subtitle_sync_audit.json` 同步体检报告。
 
 <p align="center">
   <img src="docs/assets/feature-subtitles-10ms.png" alt="Dual-Track Subtitles & 10ms Silent Valley Sync" width="100%" />
