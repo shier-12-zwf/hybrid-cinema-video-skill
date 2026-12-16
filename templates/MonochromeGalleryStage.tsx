@@ -2,17 +2,19 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
 /**
- * Monochrome Luxury Gallery Design Tokens (Obsidian #030304 × Warm Linen #DBD2C5)
- * Zero rainbow borders, zero neon pills, zero unnecessary macOS traffic-light chrome.
+ * hybrid-cinema-video-skill v2.0 — Monochrome Luxury Gallery Design Tokens
+ * Pure Black RGB(0,0,0) Obsidian Stage × Warm Linen #DBD2C5
+ * Zero blue/purple ambient fog, zero rainbow borders, zero neon pills, zero macOS traffic lights.
  */
 export const GALLERY_TOKENS = {
-  obsidianBg: "#030304",
-  obsidianSurface: "#08080A",
+  obsidianBg: "#000000", // Strict RGB(0,0,0) pure black corners
+  obsidianSurface: "#0C0C0D",
   warmLinenBg: "#DBD2C5",
-  hairline: "rgba(255, 255, 255, 0.12)",
+  hairline: "rgba(255, 255, 255, 0.11)",
   porcelain: "#F4F3EF",
-  silverMuted: "rgba(255, 255, 255, 0.52)",
+  silverMuted: "rgba(244, 243, 239, 0.56)",
   champagneGold: "#B89B72",
+  emeraldPass: "#34D399",
   mutedCrimson: "#B84A39",
 } as const;
 
@@ -41,8 +43,8 @@ export const MonochromeGalleryStage: React.FC<{
 export const GuidedPushInCamera: React.FC<{
   focusStartFrame: number;
   focusEndFrame: number;
-  targetXPercent: number; // 0..100
-  targetYPercent: number; // 0..100
+  targetXPercent: number;
+  targetYPercent: number;
   maxScale?: number;
   children: React.ReactNode;
 }> = ({

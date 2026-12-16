@@ -1,51 +1,36 @@
 ---
 name: hybrid-cinema-video-skill
-description: Production-grade Agent Skill for making 4K cinematic explainer videos via the 4-Layer Hybrid Path (AI/real cinema plates + Remotion 4K vector code UI + optical blending + 10ms acoustic voice-to-frame sync). Use when creating high-retention deep-dive tech/knowledge videos that combine film-grade visuals with zero-typo programmable typography, zero-flicker 4K rendering, and broadcast -14 LUFS audio mastering.
+description: Production-grade Agent Skill (v2.0) for making 4K cinematic explainer videos via the Hybrid Path (Codex one-click setup + pure-code 3D/WebGL2 PBR shots + Remotion 4K vector UI + dual-track Arabic numeral 10ms silent-valley sync + zero-flicker headless rendering & 4-pillar automated QA gate).
 ---
 
-# Hybrid Cinema Video Skill（AI 视频「混合路径」全流程开源 Skill）
+# Hybrid Cinema Video Skill v2.0（AI 视频「混合路径」全流程开源 Skill）
 
-把 **生成式/实拍电影质感** 与 **代码级精准可控（Remotion 4K 矢量 UI + 10ms 声画锁帧）** 融合在同一条时间线上，解决“纯生成改字整段重来”与“纯代码塑料感/PPT感”两大痛点。
+把 **生成式/实拍电影质感**、**纯代码 3D/WebGL2 PBR 暗室镜头** 与 **代码级精准可控（Remotion 4K 矢量 UI + 双轨阿拉伯数字 10ms 静音谷锁帧）** 融合在同一条时间线上，从空白目录到 4K 成片与 30 秒局部热修一条龙跑通。
 
-## 何时调用本 Skill
+## v2.0 四项核心升级
 
-- 制作 3–8 分钟高完播、高收藏的深度科普、产品拆解或技术讲演视频（4:3 4K `2880×2160` 或 16:9 4K）；
-- 需要把真实电影光影底片、一手网页/源码证据、4K 矢量交互图表、自然原声与精确字幕无缝融合；
-- 需要严格执行「先审后渲」门禁、零闪烁 4K 渲染、中文语义断句 100% 逐字对齐与 `-14 LUFS` 广电响度母带。
-
----
-
-## 核心四层混合架构（详情读 `references/4-layer-hybrid-architecture.md`）
-
-1. **L1 · 物理底片层（Cinema Plate）**：交给视频生成模型或实拍空镜。**铁律：提示词严格禁止出现任何文字和 UI 按钮**，全部算力砸在自然光影、材质、火焰、云海与物理景深；4–5s 短素材用 `scripts/seam_loop_plate.sh` 预处理为 8s 无缝呼吸回环。
-2. **L2 · 清晰信息层（4K Vector Code HUD）**：交给 Remotion/React + SVG 实时绘制。所有大字标题、数据曲线、交互窗口与源码展示全部 4K 矢量渲染，放大不糊；改错字、换数字、调停顿只改一行代码，底层电影画面纹丝不动。
-3. **L3 · 光学融合层（Optical Blend）**：消除硬边贴纸感。统一冷暖色温基准，暗房舞台四周柔光渐隐、暖纸舞台四角校平纯白叠加 `mix-blend-mode: multiply`，轻覆胶片颗粒与暗角让代码长进光影。
-4. **L4 · 精准秒表总线（10ms Timecode Master Bus）**：先录自然无变调原声，再用 `scripts/align_subtitles_10ms.py` 按 10ms 声波精扫并按中文语义切分 100% 逐字字幕与 30fps 精确帧号，驱动人声、字幕、运镜与拟音 0 误差锁帧。
+1. **Codex 一键安装与目录初始化**（`scripts/install_to_codex.sh` + `scripts/init_episode.py`）：1 分钟挂载 `~/.agents/skills/hybrid-cinema-video-skill`、自动体检 4 项依赖、空目录 3 秒初始化标准剧集骨架；
+2. **纯代码 3D/WebGL2 PBR 暗室镜头模板**（`templates/PureCode3DPBRStage.tsx` + `references/3d-webgl-pbr-shot-guide.md`）：高光精密金属/芯片镜头纯代码直出，0 外部素材、参数一行可热修；
+3. **双轨字幕数字分离 + 10ms 静音谷对拍**（`scripts/align_subtitles_10ms.py` v2.0）：彻底分离 `tts_text`（语音读音）与 `display_lines`（4K 屏幕 100% 阿拉伯数字），自动拦截汉字读音数字泄露，并将切点精准吸附到 10ms 静音谷底；
+4. **原生无头零闪字渲染 + 四项自动体检门禁**（`scripts/render_safe_4k.sh` + `scripts/qa_gate.py`）：锁死 Remotion 原生 `chrome-headless-shell --concurrency=4`，支持 `--frames` 30 秒局部增量热修与 4 项自动化全绿门禁（零闪字/零静止、纯黑 RGB(0,0,0) 与隐私码、`-14 LUFS` 响度与数字分离、四平台发布合规）。
 
 ---
 
-## 四道生产门禁（严格执行，杜绝盲目返工）
+## 核心四层混合架构（v2.0 升级四栏分流）
 
-### Gate 1 · 极致人话脚本与视觉分镜确认
-- 嘴上全说朋友聊天感人话（每句 10–20 字、禁用黑话连环砸脸、每章配生活类比），专业参数与硬货留在 4K 代码 UI 画面里；
-- 产出一份完整分镜节拍表，确认 **单拍 ≤3.5s、相邻拍运镜不撞招、无外挂 45° 丑黑折线框**；
-- 必须等创作者拍板脚本与分镜后再进入配音与视觉制作。
+1. **L1 · 物理底片 / 纯代码 3D PBR 层**：自然光影交给无字底片（`seam_loop_plate.sh` 转 8s 回环）；精密芯片/机械奇观直接走 `PureCode3DPBRStage.tsx` 暗室三点布光。
+2. **L2 · 清晰信息层（4K Vector Code HUD）**：Remotion/React + SVG 4K 矢量渲染，纯黑 `RGB(0,0,0)` 钛玻璃舞台，改字改时间只动一行参数。
+3. **L3 · 光学融合层（Optical Blend）**：消除硬边贴纸感，暗房四角严格 `RGB(0,0,0)`、0 蓝紫底雾、0 私人侧边栏。
+4. **L4 · 精准秒表总线（10ms Silent-Valley Master Bus）**：自然无变调原声（`pitch_rate=0`）+ 双轨阿拉伯数字字幕 + 10ms 静音谷切点 + `-14.0 LUFS / <= -1.0 dBTP` 广电母带。
 
-### Gate 2 · 30 秒高能快拍开场样片（≥12 拍）
-- 先做前 30 秒原生 4K 样片（平均 `2.4–2.8s/拍`，第 4.5–5s 律动起势，关键落地金句前 `0.4s` BGM 全抽空）；
-- 跑 `scripts/flicker_scan.py` 检查 0 闪烁 + 0 静止帧，并**亲耳复听音频**确认 0 吞字、0 断口；
-- 样片节奏与视觉美学确认后再进入全片。
+---
 
-### Gate 3 · 全片单色画廊统一审校 + 4K 无闪烁渲染
-- 遵循 `references/8-engineering-rules.md`：**纯黑暗房 `#030304`/`#08080A` × 暖亚麻 `#DBD2C5` 双舞台**，全片禁用五颜六色彩虹描边、廉价霓虹胶囊与非必要 macOS 红黄绿灯窗壳，仅用 `1px rgba(255,255,255,0.12)` 发丝细线 + 瓷白 `#F4F3EF` + 哑光香槟金 `#B89B72`；
-- 字幕严格执行 `references/semantic-subtitle-and-pacing.md`：**100.0% 与口播逐字一致 + 严守中文语义边界断句**（绝不把“五分钟”拆成“五分 / 钟”）；
-- 渲染必须使用 Remotion 原生 `chrome-headless-shell`（macOS 严禁 `--browser-executable Google Chrome` 防字形闪烁），并用 `scripts/master_audio_lufs.sh` 统一至 `-14.0 LUFS / TP ≤ -1.0 dBTP`。
+## 四道生产门禁（严格先审后渲）
 
-### Gate 4 · 交付自检清单
-1. `scripts/flicker_scan.py`：UI / 字体 / 字幕区 **0 闪烁**、1fps 连续静止帧 **= 0 秒**；
-2. `scripts/align_subtitles_10ms.py --verify`：口播原文去标点 == 全片字幕拼接去空格 **100.000% 相等**且无语义拆词；
-3. **所有 BGM 抽空点前后 5 秒亲耳复听**（不迷信纯 dB 检测），确保零吞字、零爆音；
-4. 关键画廊卡片与结尾品牌落版做 **像素中心对称校验**，确保视觉居中无偏斜。
+- **Gate 1 · 活人脚本与分镜确认**：正常人 1–2 句大白话起手，绝不粘 400 字长 PRD；先确认大纲、活人口播稿与视觉静帧，0 配音与渲染浪费；
+- **Gate 2 · 自然原声 + 10ms 双轨对拍 + 样片实测**：验证 0 汉字数字泄露、0 爆音断字；
+- **Gate 3 · 原生无头 4K 渲染与局部热修**：强制 `scripts/render_safe_4k.sh`（严禁系统 Google Chrome）；局部改动走 `--frames START-END --base prev.mp4` 30 秒增量替换；
+- **Gate 4 · 四项自动化体检全绿（`scripts/qa_gate.py`）**：零闪字 / 纯黑零异常码 / `-14 LUFS` 与全阿拉伯数字 / 发布文案 0 违规命中。
 
 ---
 
@@ -53,11 +38,17 @@ description: Production-grade Agent Skill for making 4K cinematic explainer vide
 
 | 路径 | 用途 |
 | :--- | :--- |
-| `references/4-layer-hybrid-architecture.md` | 四层混合架构详述与镜头选型三栏决策表 |
-| `references/8-engineering-rules.md` | 八条极简画廊工程标准（可直接喂给 AI 当系统约束） |
-| `references/semantic-subtitle-and-pacing.md` | 中文语义断句规则、100% 逐字核验与弹性语速曲线 |
-| `scripts/align_subtitles_10ms.py` | 10ms 声波精扫对齐 + 中文语义字幕切分与 100% 逐字校验 |
-| `scripts/seam_loop_plate.sh` | 4–5 秒底片转 8 秒无缝呼吸回环 + 可选暖纸纯白校平 |
-| `scripts/master_audio_lufs.sh` | 两遍 `-14.0 LUFS / -1.0 dBTP` 广电母带 + 人声闪避模板 |
-| `scripts/flicker_scan.py` | 4K 成片帧差闪烁扫描与静态帧体检脚本 |
-| `templates/MonochromeGalleryStage.tsx` | Remotion 极简单色画廊组件样板（双舞台/滑杆融合/引导推镜/绝对居中落版） |
+| `scripts/install_to_codex.sh` | `[v2.0]` Codex 一键挂入 `~/.agents/skills/` + 4 项环境体检 |
+| `scripts/init_episode.py` | `[v2.0]` 空白目录 3 秒初始化标准剧集骨架 |
+| `scripts/align_subtitles_10ms.py` | `[v2.0]` 双轨字幕数字分离 + 10ms 声学静音谷对齐 |
+| `scripts/render_safe_4k.sh` | `[v2.0]` 原生 `chrome-headless-shell` 零闪字渲染 + 30 秒局部热修 |
+| `scripts/qa_gate.py` | `[v2.0]` 4 项自动化出片体检门禁（闪字/纯黑与隐私码/响度与数字/合规） |
+| `scripts/seam_loop_plate.sh` | 4–5s 底片转 8s 无缝呼吸回环 |
+| `scripts/master_audio_lufs.sh` | 两遍 `-14.0 LUFS / -1.0 dBTP` 人声优先闪避母带 |
+| `scripts/flicker_scan.py` | 4K 成片 A-B-A 闪字与静态帧扫描核心 |
+| `templates/MonochromeGalleryStage.tsx` | `[v2.0]` 纯黑 `RGB(0,0,0)` 单色画廊组件样板 |
+| `templates/PureCode3DPBRStage.tsx` | `[v2.0]` 纯代码 3D/WebGL2 PBR 暗室参数化镜头模板 |
+| `references/3d-webgl-pbr-shot-guide.md` | `[v2.0]` 四栏镜头选型与纯代码 3D PBR 暗室布光规范 |
+| `references/4-layer-hybrid-architecture.md` | 四层混合架构详述 |
+| `references/8-engineering-rules.md` | 八条极简画廊工程标准 |
+| `references/semantic-subtitle-and-pacing.md` | 中文语义断句与双轨数字规范 |
