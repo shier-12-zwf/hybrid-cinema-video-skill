@@ -72,16 +72,20 @@ else
   T_START="$(python3 -c "print(f'{${START_F}/${FPS_NUM}:.6f}')")"
   T_AFTER="$(python3 -c "print(f'{(${END_F}+1)/${FPS_NUM}:.6f}')")"
 
-  # Precision frame-accurate splice keeping original audio stream intact
+  # Single unified CFR H.264 re-encode after frame-accurate splice (NEVER concat -c copy across mixed x264 batches,
+  # which causes SPS/PPS/DTS discontinuity freezes in Safari / QuickTime / macOS VideoToolbox!)
   ffmpeg -y -v warning -i "$BASE_VIDEO" -i "$TMP_DIR/patch.mp4" \
     -filter_complex "\
       [0:v]trim=start_frame=0:end_frame=${START_F},setpts=PTS-STARTPTS[v0];\
       [1:v]setpts=PTS-STARTPTS[v1];\
       [0:v]trim=start_frame=$((END_F + 1)),setpts=PTS-STARTPTS[v2];\
-      [v0][v1][v2]concat=n=3:v=1:a=0,format=yuv420p[vout]" \
+      [v0][v1][v2]concat=n=3:v=1:a=0,fps=${FPS_NUM},format=yuv420p[vout]" \
     -map "[vout]" -map "0:a?" \
-    -c:v libx264 -preset veryfast -crf 15 -pix_fmt yuv420p \
-    -c:a copy -movflags +faststart \
+    -r "${FPS_NUM}" -vsync cfr \
+    -c:v libx264 -profile:v high -level 5.1 -preset veryfast -crf 15 -pix_fmt yuv420p \
+    -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+    -g 60 -keyint_min 30 \
+    -c:a copy -shortest -movflags +faststart \
     "$OUTPUT"
 
   echo "OK: Incremental hotfix spliced (frames ${START_F}-${END_F}) -> $OUTPUT"
